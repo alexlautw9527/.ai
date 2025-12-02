@@ -1,18 +1,15 @@
-# AI Configuration Setup
+# .AI
 
-`.claude/`、`.codex/` 各自獨立？改了這邊忘了改那邊？
+維護一組 `AGENTS.md`、`commands/`、`skills/` 放在 `~/.ai/` 統一管理
+用符號連結讓所有 Agent 讀取同一份設定
 
-把 `AGENTS.md`、`commands/`、`skills/` 放在 `~/.ai/` 統一管理，用符號連結讓所有 CLI 工具讀取同一份設定。改一次，全部生效。
+## Init
 
-## Prerequisites
-
-- macOS + `zsh`
-- Node.js 18+ 與 `npm`
-- `fd`、`rg`、`ast-grep`、`fzf` 必須在 `PATH` 中，因 scripts 與代理行為守則都強制使用這些工具
+將此資料夾，放在 `~/`，路徑會是 `~/.ai`
 
 ## Setup Symlinks
 
-`setup-ai-symlinks.sh` 會把 `AGENTS.md`、`commands/`、`skills/` 等檔案建立符號連結到 CLI 會讀取的位置。若調整了檔案路徑或換新機器，務必重新執行，避免代理讀到舊設定。
+`setup-ai-symlinks.sh` 會把 `AGENTS.md`、`commands/`、`skills/` 等檔案建立符號連結到各個 CLI 會讀取的位置
 
 ```bash
 chmod +x ~/.ai/scripts/setup-ai-symlinks.sh
@@ -21,7 +18,7 @@ chmod +x ~/.ai/scripts/setup-ai-symlinks.sh
 
 ## 更新 Skill List（for Non-Claude Agents）
 
-非 Claude 代理在回覆前必須讀取 `SKILL_LIST.md`，因此新增或調整 `skills/**/SKILL.md` 後要重建：
+非 Claude Agents 在回覆前必須讀取 `SKILL_LIST.md`，因此新增或調整 `skills/**/SKILL.md` 後要重建：
 
 ```bash
 node ~/.ai/scripts/generate-skill-list.js --print
@@ -41,23 +38,22 @@ claude mcp add --transport http figma-remote-mcp https://mcp.figma.com/mcp
 
 Codex：
 
+先運行
+
 ```bash
 codex mcp add figma-remote-mcp --url https://mcp.figma.com/mcp
 ```
 
-編輯 `~/.codex/config.toml`
+編輯 `~/.codex/config.toml`，第一行新增：
 
 ```
-rmcp_client = true
-
-[mcp_servers.figma]
-url = "https://mcp.figma.com/mcp"
+experimental_use_rmcp_client = true
 ```
 
 執行
 
 ```
-codex mcp login figma
+codex mcp login figma-remote-mcp
 ```
 
 ## 目錄導覽
