@@ -3,11 +3,11 @@
 維護一組 `AGENTS.md`、`commands/`、`skills/` 放在 `~/.ai/` 統一管理
 用符號連結讓所有 Agent 讀取同一份設定
 
-## Init
+## 1. Init
 
 將此資料夾，放在 `~/`，路徑會是 `~/.ai`
 
-## Setup Symlinks
+## 2. Setup Symlinks
 
 `setup-ai-symlinks.sh` 會把 `AGENTS.md`、`commands/`、`skills/` 等檔案建立符號連結到各個 CLI 會讀取的位置
 
@@ -16,9 +16,11 @@ chmod +x ~/.ai/scripts/setup-ai-symlinks.sh
 ~/.ai/scripts/setup-ai-symlinks.sh
 ```
 
-## 更新 Skill List（for Non-Claude Agents）
+## 3. 建立與更新 Skill List（for Non-Claude Agents）
 
-非 Claude Agents 在回覆前必須讀取 `SKILL_LIST.md`，因此新增或調整 `skills/**/SKILL.md` 後要重建：
+> 如果主要還是使用 Cursor 和 Claude Code 可跳過此步驟
+
+非 Claude Agents 在回覆前必須讀取 `SKILL_LIST.md`，因此新增或調整 `skills/**/SKILL.md` 後要運行：
 
 ```bash
 node ~/.ai/scripts/generate-skill-list.js --print
@@ -28,7 +30,7 @@ node ~/.ai/scripts/generate-skill-list.js --print
 - script 直接覆寫 `SKILL_LIST.md`；加上 `--print` 方便立即檢查輸出
 - 若 `fd` 缺失或沒有權限讀取 `skills/`，script 會報錯並停止
 
-## Add Figma MCP
+## 4. Add Figma MCP
 
 Claude Code：
 
@@ -55,6 +57,16 @@ experimental_use_rmcp_client = true
 ```
 codex mcp login figma-remote-mcp
 ```
+
+## 5. 開始使用
+
+Claude Code
+
+```
+/tech-spec-writer [...your context file path]
+```
+
+Codex 等，主動說明「啟用 command tech-spec-writer」他會記得去資料夾掃
 
 ## 目錄導覽
 
