@@ -13,7 +13,7 @@ SOURCE_SKILLS="$HOME/.ai/skills"
 [[ ! -d "$SOURCE_SKILLS" ]] && { echo "錯誤: $SOURCE_SKILLS 不存在"; exit 1; }
 
 # Ensure target directories exist
-mkdir -p "$HOME/.cursor" "$HOME/.claude" "$HOME/.codex"
+mkdir -p "$HOME/.cursor" "$HOME/.cursor/rules" "$HOME/.claude" "$HOME/.codex"
 
 # Remove existing symlinks/files to avoid conflicts
 rm -f "$HOME/.cursor/AGENTS.md"
@@ -36,6 +36,16 @@ ln -sf "$SOURCE_COMMANDS" "$HOME/.codex/commands"
 # Symlink skills directory
 ln -sf "$SOURCE_SKILLS" "$HOME/.claude/skills"
 ln -sf "$SOURCE_SKILLS" "$HOME/.codex/skills"
+
+# Create Cursor global rules file
+cat > "$HOME/.cursor/rules/agents.mdc" << 'EOF'
+---
+description: Global agent rules from AGENTS.md
+alwaysApply: true
+---
+
+MUST READ: @~/.cursor/AGENTS.md
+EOF
 
 # Verify all symlinks are created correctly
 echo ""
@@ -73,6 +83,14 @@ check_symlink "$HOME/.claude/commands" "$SOURCE_COMMANDS" ".claude/commands"
 check_symlink "$HOME/.codex/commands" "$SOURCE_COMMANDS" ".codex/commands"
 check_symlink "$HOME/.claude/skills" "$SOURCE_SKILLS" ".claude/skills"
 check_symlink "$HOME/.codex/skills" "$SOURCE_SKILLS" ".codex/skills"
+
+# Verify Cursor rules file
+if [[ -f "$HOME/.cursor/rules/agents.mdc" ]]; then
+    echo "✓ .cursor/rules/agents.mdc 已創建"
+else
+    echo "✗ .cursor/rules/agents.mdc: 創建失敗"
+    VERIFY_FAILED=1
+fi
 
 echo ""
 if [[ $VERIFY_FAILED -eq 0 ]]; then
