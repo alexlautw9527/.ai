@@ -16,6 +16,16 @@ chmod +x ~/.ai/scripts/setup-ai-symlinks.sh
 ~/.ai/scripts/setup-ai-symlinks.sh
 ```
 
+### 2.1 Cursor Setup
+
+Settings → Cursor Settings → Rules and Commands → User Rules → Add Rule
+
+新增以下規則：
+
+```
+MUST read: ~/.ai/AGENTS.md
+```
+
 ## 3. 建立與更新 Skill List（for Non-Claude Agents）
 
 > 如果主要還是使用 Cursor 和 Claude Code 可跳過此步驟
